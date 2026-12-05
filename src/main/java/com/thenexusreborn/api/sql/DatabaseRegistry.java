@@ -1,8 +1,8 @@
 package com.thenexusreborn.api.sql;
 
+import com.stardevllc.registry.HashRegistry;
 import com.stardevllc.starlib.objects.key.Key;
 import com.stardevllc.starlib.objects.key.Keys;
-import com.stardevllc.starlib.registry.HashRegistry;
 import com.thenexusreborn.api.sql.objects.*;
 
 import java.sql.SQLException;
@@ -27,7 +27,7 @@ public class DatabaseRegistry extends HashRegistry<SQLDatabase> {
     private Set<TypeHandler> typeHandlers = new HashSet<>();
     
     public DatabaseRegistry(Logger logger) {
-        super(SQLDatabase.class, Keys.of("nexuscore:databases"), "Databases", null, false, null, null);
+        super(Keys.of("nexuscore:databases"), "Databases");
         this.logger = logger;
     }
     
@@ -57,7 +57,7 @@ public class DatabaseRegistry extends HashRegistry<SQLDatabase> {
         return setup;
     }
     
-    @Override
+    //TODO
     protected void callAdditionalRegisterActions(Key key, SQLDatabase value, SQLDatabase oldValue) {
         if (!this.setup) {
             for (Table table : value.getTables()) {

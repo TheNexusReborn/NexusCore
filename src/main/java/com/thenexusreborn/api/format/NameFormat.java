@@ -50,7 +50,7 @@ public record NameFormat(String color, boolean bold, boolean italics) {
         }
         
         @Override
-        public NameFormat build() {
+        public NameFormat newInstance() {
             return new NameFormat(color, bold, italics);
         }
         

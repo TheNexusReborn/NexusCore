@@ -1,5 +1,6 @@
 package com.thenexusreborn.api.server;
 
+import com.stardevllc.registry.IRegistry;
 import com.stardevllc.starlib.objects.key.Keys;
 import com.stardevllc.starlib.values.property.ObjectProperty;
 import com.thenexusreborn.api.NexusReborn;
@@ -9,15 +10,17 @@ import java.util.*;
 public abstract non-sealed class InstanceServer extends NexusServer {
 
     protected final ObjectProperty<VirtualServer> primaryVirtualServer;
-    private final ServerRegistry<VirtualServer> childServers;
+    private final IRegistry<VirtualServer> childServers;
     
     public InstanceServer(String name, String mode, int maxPlayers) {
         super(name, ServerType.INSTANCE, mode, maxPlayers);
-        this.childServers = new ServerRegistry<>(VirtualServer.class, name + "_childservers", name, NexusReborn.getServerRegistry());
+        
+        childServers = NexusReborn.getServerRegistry().createChild(Keys.of(name + "_childservers"), "");
+        
         this.primaryVirtualServer = new ObjectProperty<>(this, "primaryVirtualServer", VirtualServer.class);
         this.primaryVirtualServer.addChangeListener((v, o, n) -> {
             if (o != null) {
-                childServers.remove(Keys.of(name + ":" + o.getName()));
+                childServers.unregister(Keys.of(name + ":" + o.getName()));
             } 
             
             if (n != null) {
@@ -26,7 +29,7 @@ public abstract non-sealed class InstanceServer extends NexusServer {
         });
     }
 
-    public ServerRegistry<VirtualServer> getChildServers() {
+    public IRegistry<VirtualServer> getChildServers() {
         return childServers;
     }
 

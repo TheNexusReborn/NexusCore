@@ -1,9 +1,12 @@
 package com.thenexusreborn.api;
 
 import com.stardevllc.minecraft.StarColors;
+import com.stardevllc.registry.HashRegistry;
+import com.stardevllc.registry.IRegistry;
 import com.stardevllc.starlib.clock.ClockManager;
 import com.stardevllc.starlib.collections.observable.set.ObservableHashSet;
 import com.stardevllc.starlib.collections.observable.set.ObservableSet;
+import com.stardevllc.starlib.objects.key.Keys;
 import com.thenexusreborn.api.experience.LevelManager;
 import com.thenexusreborn.api.experience.PlayerExperience;
 import com.thenexusreborn.api.gamearchive.*;
@@ -17,7 +20,6 @@ import com.thenexusreborn.api.punishment.Punishment;
 import com.thenexusreborn.api.punishment.PunishmentManager;
 import com.thenexusreborn.api.registry.ToggleRegistry;
 import com.thenexusreborn.api.server.NexusServer;
-import com.thenexusreborn.api.server.ServerRegistry;
 import com.thenexusreborn.api.sql.DatabaseRegistry;
 import com.thenexusreborn.api.sql.objects.Row;
 import com.thenexusreborn.api.sql.objects.SQLDatabase;
@@ -54,7 +56,7 @@ public abstract class NexusReborn {
     protected ClockManager clockManager;
     protected String version;
     
-    protected ServerRegistry<NexusServer> serverRegistry;
+    protected IRegistry<NexusServer> serverRegistry;
     protected ToggleRegistry toggleRegistry;
     protected DatabaseRegistry databaseRegistry;
     
@@ -97,7 +99,7 @@ public abstract class NexusReborn {
     public static void init() throws Exception {
         getLogger().info("Loading NexusAPI Version v" + instance.version);
         
-        instance.serverRegistry = new ServerRegistry<>(NexusServer.class, "servers", "Servers");
+        instance.serverRegistry = new HashRegistry<>(Keys.of("servers"), "Servers");
         instance.databaseRegistry = new DatabaseRegistry(instance.logger);
         
         instance.registerDatabases(instance.databaseRegistry);
@@ -302,7 +304,7 @@ public abstract class NexusReborn {
         instance.clockManager = clockManager;
     }
     
-    public static ServerRegistry<NexusServer> getServerRegistry() {
+    public static IRegistry<NexusServer> getServerRegistry() {
         return instance.serverRegistry;
     }
     

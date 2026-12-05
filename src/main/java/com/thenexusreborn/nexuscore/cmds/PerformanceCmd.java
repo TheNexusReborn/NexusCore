@@ -2,9 +2,9 @@ package com.thenexusreborn.nexuscore.cmds;
 
 import com.stardevllc.minecraft.StarColors;
 import com.stardevllc.minecraft.StarThread;
-import com.stardevllc.starlib.units.MemoryUnit;
 import com.stardevllc.minecraft.command.flags.FlagResult;
 import com.stardevllc.minecraft.command.flags.type.PresenceFlag;
+import com.stardevllc.starlib.units.MemoryUnit;
 import com.thenexusreborn.api.player.Rank;
 import com.thenexusreborn.nexuscore.NexusCore;
 import com.thenexusreborn.nexuscore.api.command.NexusCommand;
@@ -32,8 +32,8 @@ public class PerformanceCmd extends NexusCommand<NexusCore> {
         double percentUsed = memoryUsed / (totalMemory * 1.0) * 100;
         String formattedPercentUsed = String.format("%.2f", percentUsed);
 
-        int memoryUsedMB = (int) MemoryUnit.BYTE.toMegabytes(memoryUsed);
-        int totalMemoryMB = (int) MemoryUnit.BYTE.toMegabytes(totalMemory);
+        int memoryUsedMB = (int) MemoryUnit.MEGABYTE.fromBytes(memoryUsed);
+        int totalMemoryMB = (int) MemoryUnit.MEGABYTE.fromBytes(totalMemory);
 
         sender.sendMessage(StarColors.color("&6&l> &eMemory Used: &b" + memoryUsedMB + "MB / " + totalMemoryMB + "MB &7(" + formattedPercentUsed + "%)"));
         sender.sendMessage(StarColors.color("&6&l> &eTotal Tasks: &b" + StarThread.THREADS.size()));

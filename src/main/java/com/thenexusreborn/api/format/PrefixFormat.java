@@ -24,6 +24,11 @@ public record PrefixFormat(String color, boolean bold, boolean italics) {
             this.italics = builder.italics;
         }
         
+        @Override
+        public PrefixFormat newInstance() {
+            return new PrefixFormat(color, bold, italics);
+        }
+        
         public Builder color(String color) {
             this.color = color;
             return self();
@@ -47,11 +52,6 @@ public record PrefixFormat(String color, boolean bold, boolean italics) {
         public Builder notItalics() {
             this.italics = false;
             return self();
-        }
-        
-        @Override
-        public PrefixFormat build() {
-            return new PrefixFormat(color, bold, italics);
         }
         
         @Override
