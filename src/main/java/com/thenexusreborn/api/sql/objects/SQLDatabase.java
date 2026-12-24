@@ -4,6 +4,7 @@ import com.stardevllc.starlib.values.Property;
 import com.thenexusreborn.api.sql.DatabaseRegistry;
 import com.thenexusreborn.api.sql.interfaces.SQLDB;
 import com.thenexusreborn.api.sql.objects.typehandlers.*;
+import com.thenexusreborn.nexuscore.data.handlers.PositionHandler;
 
 import java.lang.reflect.*;
 import java.sql.*;
@@ -31,7 +32,7 @@ public abstract class SQLDatabase implements SQLDB {
     protected final LinkedList<Object> queue = new LinkedList<>();
 
     protected SQLDatabase() {
-        this.typeHandlers.addAll(Set.of(new BooleanHandler(), new DoubleHandler(), new EnumHandler(), new FloatHandler(), new IntegerHandler(), new LongHandler(), new StringHandler(), new UUIDHander()));
+        this.typeHandlers.addAll(Set.of(new BooleanHandler(), new DoubleHandler(), new EnumHandler(), new FloatHandler(), new IntegerHandler(), new LongHandler(), new StringHandler(), new UUIDHander(), new PositionHandler()));
     }
 
     public SQLDatabase(Logger logger, SQLProperties properties) {
