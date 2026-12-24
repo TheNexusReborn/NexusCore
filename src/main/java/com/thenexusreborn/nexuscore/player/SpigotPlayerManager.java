@@ -3,7 +3,7 @@ package com.thenexusreborn.nexuscore.player;
 import com.stardevllc.minecraft.mojang.MojangAPI;
 import com.stardevllc.starchat.context.ChatContext;
 import com.stardevllc.minecraft.StarColors;
-import com.stardevllc.starlib.clock.clocks.Stopwatch;
+import com.stardevllc.clock.clocks.Stopwatch;
 import com.stardevllc.starlib.time.TimeUnit;
 import com.stardevllc.minecraft.mojang.MojangProfile;
 import com.stardevllc.minecraft.skin.Skin;

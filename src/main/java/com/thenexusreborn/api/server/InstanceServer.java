@@ -2,7 +2,7 @@ package com.thenexusreborn.api.server;
 
 import com.stardevllc.registry.IRegistry;
 import com.stardevllc.starlib.objects.key.Keys;
-import com.stardevllc.starlib.values.property.ObjectProperty;
+import com.stardevllc.beans.property.ObjectProperty;
 import com.thenexusreborn.api.NexusReborn;
 
 import java.util.*;

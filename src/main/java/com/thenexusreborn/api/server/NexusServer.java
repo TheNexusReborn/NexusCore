@@ -1,6 +1,6 @@
 package com.thenexusreborn.api.server;
 
-import com.stardevllc.starlib.values.property.*;
+import com.stardevllc.beans.property.*;
 import com.thenexusreborn.api.NexusReborn;
 import com.thenexusreborn.api.player.NexusPlayer;
 

@@ -4,7 +4,7 @@ import com.stardevllc.minecraft.ServerProperties;
 import com.stardevllc.minecraft.StarColors;
 import com.stardevllc.starchat.StarChat;
 import com.stardevllc.starchat.channels.ChatChannel;
-import com.stardevllc.starlib.clock.ClockManager;
+import com.stardevllc.clock.ClockManager;
 import com.stardevllc.starlib.helper.FileHelper;
 import com.stardevllc.minecraft.ui.GuiManager;
 import com.sun.net.httpserver.HttpServer;

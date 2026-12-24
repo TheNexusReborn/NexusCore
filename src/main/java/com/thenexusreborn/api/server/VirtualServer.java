@@ -1,6 +1,6 @@
 package com.thenexusreborn.api.server;
 
-import com.stardevllc.starlib.values.property.ObjectProperty;
+import com.stardevllc.beans.property.ObjectProperty;
 
 import java.util.UUID;
 
